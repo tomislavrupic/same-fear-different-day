@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pending Further Comment — PXL News · KitiKat Studios</title>
+<meta name="description" content="A panda, one pair of headphones and three songs. A satirical video EP from Pixel Records.">
+<meta name="theme-color" content="#10151c">
+<link rel="icon" href="01.webp">
+<style>
+*{box-sizing:border-box}
+body{background:#10151c;color:#fff2d2;margin:0;font-family:Arial,Helvetica,sans-serif}
+main{width:min(1150px,93%);margin:auto}
+header,footer,.row,aside,button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:18px 0;border-bottom:1px solid #53585a}
+a{color:inherit;font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+b{background:#e3271c;color:white;font-weight:1000;letter-spacing:-.06em;padding:4px 10px;font-size:clamp(20px,2.3vw,30px)}
+small,footer,aside,a,em{font:700 12px/1.5 monospace;letter-spacing:.06em;text-transform:uppercase}
+.row{gap:5%;padding:clamp(25px,6vh,70px) 0}
+figure{width:49%;margin:0;flex-shrink:0}
+video{display:block;aspect-ratio:1;width:100%;background:black;border:1px solid #494e53}
+section{flex:1;min-width:0}
+h1{font-size:clamp(38px,5.6vw,70px);line-height:.92;letter-spacing:-.068em;text-transform:uppercase;font-weight:1000;margin:20px 0}
+p{font-size:17px;line-height:1.45;color:#ded5be;margin:0 0 28px}
+small,em{color:#ff7962}
+button{background:none;border:0;border-top:1px solid #53585a;color:inherit;width:100%;padding:12px 6px;cursor:pointer;text-align:left;font:700 16px/1.2 Arial}
+button:hover{background:#252f3e}
+button[aria-current=true]{background:#fff2d2;color:#10151c}
+button img{width:50px;height:50px}
+button span{flex:1}
+button i{font:600 13px monospace}
+button[aria-current=true] em{color:#b51c11}
+aside{border-top:1px solid #53585a;padding-top:16px;flex-wrap:wrap}
+input{accent-color:#ed3022;vertical-align:middle}
+label{cursor:pointer}
+footer{border-top:1px solid #53585a;border-bottom:0;color:#c1baa9;flex-wrap:wrap}
+#note{font:14px Arial;color:#ffc8b4;margin:8px 0}
+@media(max-width:760px){main{width:min(92%,540px)}.row{display:block;padding:16px 0}figure{width:100%;margin-bottom:16px}header{padding:12px 0}h1{font-size:clamp(31px,9vw,46px);margin:10px 0}h1 br{display:none}p{font-size:15px;margin-bottom:16px}button{font-size:15px;gap:9px}button img{width:40px;height:40px}small,a,footer,aside{font-size:10px}}
+</style>
+<main>
+<header><b>PXL NEWS</b><a href="../#product=pending-further-comment">← KitiKat Store</a></header>
+<div class="row">
+<figure><video controls playsinline preload="metadata" poster="01.webp" src="01.mp4" aria-label="Decorative Ears"></video><div id="note" role="status"></div></figure>
+<section>
+<small>Pixel Records &nbsp; / &nbsp; Video EP &nbsp; / &nbsp; Explicit</small>
+<h1>Pending <br>Further <br>Comment</h1>
+<p>Investigative journalism nobody asked for.</p>
+<nav aria-label="Play a track">
+<button aria-current="true"><em>01</em><img src="01.webp" alt=""><span>Decorative Ears</span><i>2:23</i></button>
+<button><em>02</em><img src="02.webp" alt=""><span>Never Pressed Play</span><i>3:20</i></button>
+<button><em>03</em><img src="03.webp" alt=""><span>It’s My Last One, I Promise</span><i>3:03</i></button>
+</nav>
+<aside><label><input type="checkbox" checked> Play next track</label><output aria-live="polite">Ready · 01 / 03</output></aside>
+</section>
+</div>
+<footer><span>© 2026 Pixel Records · Tomislav Rupić</span><span>Satire · AI-assisted music &amp; artwork</span></footer>
+</main>
+<script>
+const v=document.querySelector('video'),rows=[...document.querySelectorAll('button')],statusLine=document.querySelector('output'),note=document.getElementById('note');
+let current=0;
+function show(s){statusLine.textContent=s+' · 0'+(current+1)+' / 03'}
+function select(i){
+  note.textContent='';
+  if(current!==i){
+    v.pause();
+    rows[current].removeAttribute('aria-current');
+    current=i;
+    rows[i].setAttribute('aria-current','true');
+    v.poster='0'+(i+1)+'.webp';
+    v.src='0'+(i+1)+'.mp4';
+    v.setAttribute('aria-label',rows[i].querySelector('span').textContent);
+  }
+  show('Loading');
+  v.play().catch(e=>{if(current===i&&e.name==='NotAllowedError'){show('Ready');note.textContent='Tap play on the video to continue.'}});
+}
+rows.forEach((row,i)=>row.onclick=()=>{if(i===current&&!v.paused)v.pause();else select(i)});
+v.onplaying=()=>{note.textContent='';show('On air')};
+v.onpause=()=>show('Paused');
+v.onended=()=>{if(current<2&&document.querySelector('input').checked)select(current+1);else show('Off air')};
+v.onerror=()=>{show('Off air');note.textContent='Video unavailable. Reload to retry or select another track.'};
+</script>
+</html>
