@@ -46,12 +46,12 @@ footer{border-top:1px solid #53585a;border-bottom:0;color:#c1baa9;flex-wrap:wrap
 <h1>Pending Further <br>Comment</h1>
 <p>Investigative journalism nobody asked for.</p>
 <nav aria-label="Play a track">
-<button aria-current="true"><em>01</em><img src="01.webp" alt=""><span>Decorative Ears</span><i>2:23</i></button>
-<button><em>02</em><img src="02.webp" alt=""><span>Never Pressed Play</span><i>3:20</i></button>
-<button><em>03</em><img src="03.webp" alt=""><span>It’s My Last One, I Promise</span><i>3:03</i></button>
-<button><em>04</em><img src="04.webp" alt=""><span>It All Sounds the Same, Man</span><i>2:00</i></button>
-<button><em>05</em><img src="05.webp" alt=""><span>Clear the Sample (Subwoofer Mix)</span><i>2:10</i></button>
-<button><em>06</em><img src="06.webp" alt=""><span>Bitching for Free</span><i>1:56</i></button>
+<button data-video="01.mp4" aria-current="true"><em>01</em><img src="01.webp" alt=""><span>Decorative Ears</span><i>2:23</i></button>
+<button data-video="02.mp4"><em>02</em><img src="02.webp" alt=""><span>Never Pressed Play</span><i>3:20</i></button>
+<button data-video="03.mp4"><em>03</em><img src="03.webp" alt=""><span>It’s My Last One, I Promise</span><i>3:03</i></button>
+<button data-video="05.mp4"><em>04</em><img src="05.webp" alt=""><span>Clear the Sample (Subwoofer Mix)</span><i>2:10</i></button>
+<button data-video="06.mp4"><em>05</em><img src="06.webp" alt=""><span>Bitching for Free</span><i>1:56</i></button>
+<button data-video="04.mp4"><em>06</em><img src="04.webp" alt=""><span>It All Sounds the Same, Man</span><i>2:00</i></button>
 </nav>
 <aside><label><input type="checkbox" checked> Play next track</label><output aria-live="polite"></output></aside>
 </section>
@@ -71,8 +71,8 @@ function select(i){
     rows[current].removeAttribute('aria-current');
     current=i;
     rows[i].setAttribute('aria-current','true');
-    v.poster=pad(i+1)+'.webp';
-    v.src=pad(i+1)+'.mp4';
+    v.poster=rows[i].querySelector('img').src;
+    v.src=rows[i].dataset.video;
     v.setAttribute('aria-label',rows[i].querySelector('span').textContent);
   }
   show('Loading');
