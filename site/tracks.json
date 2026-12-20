@@ -5,7 +5,7 @@
     "trackNumber": null,
     "title": "PENDING FURTHER COMMENT",
     "subtitle": "Investigative journalism nobody asked for.",
-    "productType": "PXL News · Three-track video EP",
+    "productType": "PXL News · Six-track video album",
     "department": "Pixel Records · Department of Unsolicited Feedback",
     "conditions": [
       "Outrage",
@@ -14,21 +14,24 @@
     ],
     "coverImage": "pxl-news/01.webp",
     "destinationUrl": "./pxl-news/",
-    "linkLabel": "WATCH ALL THREE →",
-    "badgeLabel": "PXL NEWS · VIDEO EP",
+    "linkLabel": "WATCH ALL SIX →",
+    "badgeLabel": "PXL NEWS · VIDEO ALBUM",
     "destinationNote": "FREE SCREENING · EXPLICIT LANGUAGE",
     "audioFile": null,
     "videoFile": null,
     "youtubeId": null,
     "youtubeUrl": null,
-    "description": "A panda reviewed the music without pressing play. We sent a reporter. She interviewed the headphones. Three songs later, we appear to own a news network.",
+    "description": "A panda reviewed the music without pressing play. We sent a reporter to interview the headphones. By track six, she’s in bed interviewing a phone.",
     "features": [
       "01. Decorative Ears",
       "02. Never Pressed Play",
-      "03. It’s My Last One, I Promise"
+      "03. It’s My Last One, I Promise",
+      "04. It All Sounds the Same, Man",
+      "05. Clear the Sample (Subwoofer Mix)",
+      "06. Bitching for Free"
     ],
     "warnings": [
-      "Contains strong language, AI-assisted music and artwork, and a fictional news report."
+      "Contains strong language, AI-assisted music and artwork, and fictional news reports."
     ],
     "lyrics": null,
     "instructions": [
@@ -48,7 +51,7 @@
       "STEREO",
       "EXPLICIT"
     ],
-    "status": "video-ep-available",
+    "status": "video-album-available",
     "ratingCount": 1
   },
   {
